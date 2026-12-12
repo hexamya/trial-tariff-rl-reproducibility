@@ -1,8 +1,34 @@
-# Dynamic electricity tariff reproducibility package
+# Dynamic electricity tariff appraisal
 
-This package accompanies *Peak and fuel impacts of dynamic electricity tariffs under trial-estimated and assumed demand response* by Hesam Jafari and Hadi Sahebi. It contains analysis code for the Low Carbon London household response, the London tariff-planning comparison and the ERCOT gas-fleet assessment.
+Replication materials for *When tariff models agree on average demand response but disagree on peak relief: Evidence from Low Carbon London and implications for gas use* by Hesam Jafari and Hadi Sahebi.
 
-## Rebuild the reported comparisons
+## Reproduce the article
+
+Download the [two release archives](https://github.com/hexamya/trial-tariff-rl-reproducibility/releases/tag/v1.1.0) labelled **source** and **archived-results**. Extract both into the same empty directory. Run commands from the directory containing this README with Python 3.13.
+
+```sh
+python -m venv .venv
+```
+
+Activate the environment, then run
+
+```sh
+python -m pip install -r requirements-figures.txt
+python scripts/reproduce_article.py
+```
+
+The program runs six reports and verifies checksums for all 36 table files. It writes the final numbered tables in `outputs/ee_revised/tables/` and the seven main figures and Figure S1 in `outputs/ee_revised/` in PDF and PNG. Intermediate files retain their original numbering. The [replication guide](docs/replication.md) maps each exhibit to its inputs and individual commands.
+
+The quick reconstruction uses only archived study outputs. Individual meter readings are excluded. SHA256SUMS covers the source ZIP and ARCHIVED-RESULTS.sha256 covers the recorded inputs.
+
+## Changes in 1.1.0
+
+- Compare the original London schedules with schedules constrained by the historical monthly number of active days.
+- Vary cross-price effects at matched event means. Separate projected peak cuts, common evaluations and revenue shortfalls.
+- Reproduce paired calendar-block intervals, fixed-schedule comparisons and an exploratory decomposition of discount-only days.
+- Check evening demand outside event windows using aggregate training-group contrasts. Keep the original response fit and 2024 test evaluations fixed.
+
+## Full study environment and earlier reports
 
 Use Python 3.13. The pinned direct dependencies describe the environment used to check this release.
 
@@ -17,7 +43,7 @@ python -m pip install -r requirements.txt
 python -m pip install --no-deps -e .
 ```
 
-Extract `trial-tariff-rl-reproducibility-archived-results-v1.0.0.zip` from the same release into this directory. The archive preserves the `outputs/` paths that the report scripts read. Its `ARCHIVED-RESULTS.sha256` lists the checksums of the supplied files.
+Extract `trial-tariff-rl-reproducibility-archived-results-v1.1.0.zip` from the same release into this directory. The archive preserves the `outputs/` paths that the report scripts read. Its `ARCHIVED-RESULTS.sha256` lists the checksums of the supplied files.
 
 ```sh
 python -X utf8 scripts/report_revision_archive.py

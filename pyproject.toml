@@ -1,6 +1,6 @@
 [project]
 name = "ttrl"
-version = "1.0.0"
+version = "1.1.0"
 description = "Trial-estimated price response and constrained RL tariff design with gas-fleet outcomes"
 requires-python = ">=3.11"
 dependencies = [

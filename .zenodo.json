@@ -1,7 +1,7 @@
 {
-  "title": "Dynamic electricity tariff appraisal under trial-estimated and assumed demand response",
+  "title": "Replication software for When tariff models agree on average demand response but disagree on peak relief: Evidence from Low Carbon London and implications for gas use",
   "upload_type": "software",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "license": "mit",
   "access_right": "open",
   "language": "eng",
@@ -17,7 +17,7 @@
       "orcid": "0000-0002-0153-0420"
     }
   ],
-  "description": "<p>Research software for evaluating dynamic electricity tariff schedules under trial-estimated and assumed household response. The workflows cover the Low Carbon London tariff calendar, constrained monthly planning and policy learning, and conditional gas-fleet impacts in ERCOT.</p><p>The corresponding archived inputs support regeneration of the London appraisal comparisons and the ERCOT operating outcomes in the accompanying paper. The 2023 fixed-tariff validation scenarios and the frozen 2024 assessment are identified separately.</p>",
+  "description": "<p>Research software and aggregate records for the Low Carbon London tariff appraisal and conditional ERCOT gas-fleet comparison. This release adds monthly exposure constraints, cross-price sensitivity, revenue risk, the contribution of discount-only days and checks on historical evening demand. The two archives support all seven article tables, 29 supplementary tables and eight figures.</p>",
   "keywords": [
     "dynamic electricity tariffs",
     "demand response",

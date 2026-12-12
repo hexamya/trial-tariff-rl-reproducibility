@@ -55,6 +55,7 @@ class MonthModel:
     rules: TrialRules = field(default_factory=TrialRules)
     integer_days: np.ndarray | None = None       # days whose binaries are integer (default all; others relaxed)
     soft_penalty: float | None = None            # objective units per unit of revenue / segment violation
+    active_day_cap: int | None = None           # days with either price band in this planning horizon
 
 
 def solve(m: MonthModel, time_limit: float = 60.0, mip_gap: float = 1e-3) -> tuple[np.ndarray, dict]:
@@ -100,6 +101,9 @@ def solve(m: MonthModel, time_limit: float = 60.0, mip_gap: float = 1e-3) -> tup
     lh = (m.patterns == LOW).sum(1) * HH_PER_BLOCK
     add(xrow(np.tile(hh, (D, 1))), -np.inf, m.rules.max_high_hh_per_month - m.high_used)
     add(xrow(np.tile(lh, (D, 1))), -np.inf, m.rules.max_low_hh_per_month - m.low_used)
+    if m.active_day_cap is not None:
+        active = (hh + lh) > 0
+        add(xrow(np.tile(active, (D, 1))), -np.inf, m.active_day_cap)
     if m.seg is not None:
         fixed = np.zeros(len(m.seg)) if m.seg_fixed is None else m.seg_fixed
         for s in range(len(m.seg)):

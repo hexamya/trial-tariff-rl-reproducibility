@@ -1,8 +1,8 @@
 cff-version: 1.2.0
 message: "If you use this software, please cite the corresponding archived version."
-title: "Dynamic electricity tariff appraisal under trial-estimated and assumed demand response"
+title: "Replication software for When tariff models agree on average demand response but disagree on peak relief: Evidence from Low Carbon London and implications for gas use"
 type: software
-version: 1.0.0
+version: 1.1.0
 license: MIT
 repository-code: "https://github.com/hexamya/trial-tariff-rl-reproducibility"
 authors:

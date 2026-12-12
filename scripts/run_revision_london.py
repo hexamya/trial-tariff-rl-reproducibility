@@ -1,4 +1,4 @@
-"""Reviewer analysis on London 2013 with the frozen trial response.
+"""London 2013 analysis with the frozen trial response.
 
 Build two responses that match the same two event-band means as the frozen
 kernel, then hold the planner, prices and bill and revenue limits fixed.
@@ -95,9 +95,10 @@ def point_kernel() -> fk.KernelArrays:
 
 
 def calibrate(inputs: ld.LondonInputs, history: np.ndarray, trial_days: np.ndarray,
-              point: TrialResponse, *, save: bool) -> dict:
+              point: TrialResponse, *, save: bool, matrix: am.ElasticityMatrix | None = None) -> dict:
     base = inputs.baseline[trial_days]
-    matrix = am.aalami_2010(am.categories_by_load(inputs.baseline[inputs.days["period"].eq("pre")]))
+    if matrix is None:
+        matrix = am.aalami_2010(am.categories_by_load(inputs.baseline[inputs.days["period"].eq("pre")]))
     target = event_means(point.effect(history), history, base)
     cross_only = am.ElasticityMatrix(np.zeros_like(matrix.own), matrix.cross, matrix.categories, tf.PRICE[tf.NORMAL])
     cross_means = event_means(cross_only.effect(history), history, base)
@@ -187,7 +188,7 @@ def check_schedules(inputs: ld.LondonInputs, history: np.ndarray, point: TrialRe
 
 
 def solve_case(case: str, inputs: ld.LondonInputs, history: np.ndarray, point: TrialResponse, models: dict,
-               months: list[str], time_limit: float) -> None:
+               months: list[str], time_limit: float, *, out: Path = OUT) -> None:
     arr = kernel_arrays()
     tr, ev = le.member_split(arr.n_members)
     cfg = le.LondonConfig.from_settings(S2Settings.load(), months, tr)
@@ -208,7 +209,7 @@ def solve_case(case: str, inputs: ld.LondonInputs, history: np.ndarray, point: T
     planner = pl.MonthlyMIP(effects, patterns, time_limit=time_limit)
 
     for month in months:
-        path = OUT / f"{case}_{month}.parquet"
+        path = out / f"{case}_{month}.parquet"
         if path.exists():
             continue
         timer = time.perf_counter()

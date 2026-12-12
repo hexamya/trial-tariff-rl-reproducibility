@@ -58,6 +58,26 @@ def test_pattern_effects_match_fast_kernel():
     assert np.allclose(E[:, j], fk.effect(bands, arr)[:, 48:96])
 
 
+@pytest.mark.parametrize("limit, expected", [(None, 4), (0, 0), (2, 2)])
+def test_monthly_active_days_count_a_mixed_day_once(limit, expected):
+    patterns = np.array([[0]*8, [0, 1, 0, 0, -1, -1, 0, 0]], dtype=np.int8)
+    value = np.tile([0., 1.], (4, 1))
+    model = mip.MonthModel(value, np.ones_like(value), 4., 0., patterns,
+                           pt.compatibility(patterns), active_day_cap=limit)
+    choice, info = mip.solve(model)
+    assert info["status"] == 0 and np.count_nonzero(choice) == expected
+
+
+def test_monthly_active_days_hard_even_if_revenue_is_soft():
+    patterns = np.array([[0]*8, [1]+[0]*7, [-1]+[0]*7], dtype=np.int8)
+    value = np.ones((2, 3))
+    model = mip.MonthModel(value, np.ones_like(value), 2., .03, patterns,
+                           pt.compatibility(patterns), active_day_cap=1,
+                           fixed={0: 1, 1: 2}, soft_penalty=10.)
+    _, info = mip.solve(model)
+    assert info["status"] == 2 and info["objective"] is None
+
+
 def test_mip_respects_constraints_and_rules():
     P = pt.candidate_patterns()
     rng = np.random.default_rng(1)
